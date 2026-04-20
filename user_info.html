@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অর্ডার কনফার্ম করুন</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .form-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        /* আপনার তথ্য দিন - হাইলাইট করা অংশ */
+        h2 {
+            text-align: center;
+            color: #ffffff;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            padding: 15px;
+            margin: -30px -30px 25px -30px;
+            border-radius: 12px 12px 0 0;
+            font-size: 22px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box; /* padding এর কারণে যেন বক্স বড় না হয় */
+            font-size: 14px;
+        }
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0,123,255,0.2);
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>আপনার তথ্য দিন</h2>
+    <form action="https://formspree.io/f/xykdaadp" method="POST">
+        <div class="form-group">
+            <label>আপনার নাম:</label>
+            <input type="text" name="name" placeholder="আপনার পুরো নাম লিখুন" required>
+        </div>
+        <div class="form-group">
+            <label>মোবাইল নম্বর:</label>
+            <input type="tel" name="phone" placeholder="০১৭XXXXXXXX" required>
+        </div>
+        <div class="form-group">
+            <label>পুরো ঠিকানা:</label>
+            <textarea name="address" rows="3" placeholder="গ্রাম, থানা, জেলা লিখুন" required></textarea>
+        </div>
+        <div style="margin-bottom: 15px;">
+        <label for="email" style="display: block; margin-bottom: 8px; font-weight: bold; font-family: sans-serif;">আপনার ইমেল অ্যাড্রেস (ঐচ্ছিক):</label>
+        <input type="email" id="email" name="Email Address" placeholder="example@email.com" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+        </div>
+         <div style="margin-bottom: 15px; font-family: sans-serif; border: 1px solid #ddd; padding: 10px; border-radius: 5px;">
+    <label for="delivery_location" style="display: block; margin-bottom: 8px; font-weight: bold;">ডেলিভারি লোকেশন বেছে নিন:</label>
+    <select id="delivery_location" name="Delivery Location" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+        <option value="" disabled selected>লোকেশন সিলেক্ট করুন</option>
+        <option value="Inside Dhaka (60 TK)">ঢাকার ভিতরে (৬০ টাকা)</option>
+        <option value="Outside Dhaka (120 TK)">ঢাকার বাইরে (১২০ টাকা)</option>
+    </select>
+
+    <div style="margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 10px;">
+        <p style="margin: 5px 0;">প্রোডাক্টের দাম: <strong> ২,৫০০ টাকা</strong></p>
+        <p style="margin: 5px 0;">ডেলিভারি চার্জ: <span id="charge_display">০ টাকা</span></p>
+        <hr>
+        <p style="font-size: 18px; color: #d9534f; font-weight: bold;">সর্বমোট: <span id="total_display">[আপনার দাম] টাকা</span></p>
+    </div>
+</div>
+
+<input type="hidden" name="Product Price" value="[2500]">
+
+<script>
+    // ডাইনামিক চার্জ আপডেট করার জন্য ছোট্ট একটি স্ক্রিপ্ট
+    const locationSelect = document.getElementById('delivery_location');
+    const chargeDisplay = document.getElementById('charge_display');
+    const totalDisplay = document.getElementById('total_display');
+    const itemPrice = 2500 ; // উদাহরণ: 500
+
+    locationSelect.addEventListener('change', function() {
+        let deliveryCharge = this.value.includes('120') ? 120 : 60;
+        chargeDisplay.innerText = deliveryCharge + " টাকা";
+        totalDisplay.innerText = (itemPrice + deliveryCharge) + " টাকা";
+    });
+</script>
+<button type="submit">অর্ডার সম্পন্ন করুন</button>
+
+    </form>
+</div>
+
+</body>
+</html>

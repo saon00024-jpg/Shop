@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Watch - Product Details</title>
+    <style>
+        .order-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #5411b9; /* বাটনের লালচে রঙ, আপনি চাইলে পরিবর্তন করতে পারেন */
+    color: white;              /* লেখার রঙ সাদা */
+    text-decoration: none;     /* নিচের আন্ডারলাইন মুছে ফেলার জন্য */
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 5px;        /* কোনাগুলো হালকা বাঁকানো হবে */
+    transition: background 0.3s; /* মাউস নিলে রঙ পরিবর্তনের গতি */
+    text-align: center;
+}
+
+.order-button:hover {
+    border: 2px solid #000000;
+    background-color: #e84118; /* মাউস নিলে রঙ একটু গাঢ় হবে */
+}
+        
+   
+
+        
+        /* পেজটাকে সুন্দর দেখানোর জন্য কিছু বেসিক ডিজাইন (CSS) */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .product-card {
+            background-color: white;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .product-image {
+            width: 100%;
+            max-width: 300px;
+            display: block;
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .price {
+            color: #ff5722;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .description {
+            color: #555;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        .order-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .order-btn:hover {
+            background-color: #218838;
+        }
+        .review-section {
+            margin-top: 40px;
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+        }
+        .review-box {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .submit-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+            
+</head>
+<body>
+
+    <div class="product-card">
+        <h2>Premium Smart Watch</h2>
+        
+       
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Gallery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .gallery-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 400px;
+            text-align: center;
+        }
+        /* বড় ছবির ডিজাইন */
+        #mainImage {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+        }
+        /* ছোট ছবিগুলোর কন্টেইনার */
+        .thumbnails {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        /* ছোট ছবির ডিজাইন */
+        .thumb {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+        /* মাউস নিলে বর্ডার দেখাবে */
+        .thumb:hover {
+            border: 2px solid #ff5722;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gallery-container">
+       
+
+        <img id="mainImage" src="watch.jpg" alt="Main Product Image">
+
+        <div class="thumbnails">
+            <img class="thumb" src="watch1.webp" onclick="changeImage(this.src)" alt="Thumb 1">
+            <img class="thumb" src="watch2.webp" onclick="changeImage(this.src)" alt="Thumb 2">
+            <img class="thumb" src="watch3.webp" onclick="changeImage(this.src)" alt="Thumb 3">
+            <img class="thumb" src="watch4.webp" onclick="changeImage(this.src)" alt="Thumb 4">
+        </div>
+    </div>
+
+    <script>
+        function changeImage(newSrc) {
+            // বড় ছবির id (mainImage) ধরে তার src পরিবর্তন করে দিচ্ছি
+            document.getElementById("mainImage").src = newSrc;
+        }
+    </script>
+
+</body>
+</html>
+        
+        <p class="price">৳ ২,৫০০</p>
+        
+        <p class="description">
+            এই স্মার্ট ওয়াচটিতে আছে হার্ট রেট মনিটর, স্লিপ ট্র্যাকার এবং ব্লুটুথ কলিং ফিচার। এর ব্যাটারি ব্যাকআপ অনেক ভালো এবং দেখতেও খুব স্টাইলিশ। যেকোনো পোশাকের সাথেই এটি মানানসই।
+        </p>
+        
+        <a href="user_info.html" class="order-button">Order Now</a>
+         
+        <div class="review-section">
+            <h3>কাস্টমার রিভিউ</h3>
+            <p>এই স্মার্ট ওয়াচটি সম্পর্কে আপনার মতামত জানান:</p>
+            
+            <form action="#">
+                <input type="text" class="review-box" placeholder="আপনার নাম লিখুন" required>
+                <textarea class="review-box" rows="4" placeholder="আপনার রিভিউ বা কমেন্ট লিখুন..." required></textarea>
+                <button type="submit" class="submit-btn">কমেন্ট পোস্ট করুন</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
